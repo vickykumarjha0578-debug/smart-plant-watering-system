@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="School project: Smart Plant Watering System using Arduino and a capacitive soil moisture sensor.">
+<title>Smart Plant Watering System | School Project</title>
+<style>
+:root{--green:#75d83d;--deep:#09271c;--deep2:#103c2a;--ink:#14231b;--muted:#5b6b61;--paper:#f5f8f3;--white:#fff;--line:#dce8dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:rgba(7,30,21,.96);color:white;box-shadow:0 4px 18px #00180e33}
+.nav{max-width:1180px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:800;font-size:1.08rem;display:flex;align-items:center;gap:9px}.brand span{color:var(--green);font-size:1.5rem}
+nav{display:flex;gap:17px;flex-wrap:wrap}nav a{color:#f4fff5;text-decoration:none;font-size:.9rem;font-weight:700}nav a:hover{color:var(--green)}
+.hero{min-height:440px;background:linear-gradient(90deg,#061e15e8 0%,#082519b8 45%,#08251920 100%),url('assets/project-design-preview.webp') center/cover;display:flex;align-items:center;color:white}
+.hero-inner{max-width:1180px;width:100%;margin:auto;padding:65px 24px}.eyebrow{color:#a7f17a;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.02;max-width:660px;margin:12px 0}h1 em{color:var(--green);font-style:normal}.hero p{font-size:1.15rem;max-width:540px;color:#e9f4eb}
+.btn{display:inline-block;background:var(--green);color:#102317;text-decoration:none;border:0;border-radius:30px;padding:12px 21px;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+section{max-width:1180px;margin:0 auto;padding:58px 22px;scroll-margin-top:75px}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:2rem;margin:0;color:var(--deep)}.section-head p{color:var(--muted);margin:6px auto;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 24px #153c2010}.card h3{margin-top:0;color:var(--deep2)}
+.about-mark{font-size:2.2rem}.pill{display:inline-block;background:#e9f8df;color:#286c1e;border-radius:20px;padding:5px 11px;font-size:.8rem;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{background:var(--deep);color:white;border-radius:15px;padding:18px;text-align:center;position:relative}.step b{display:grid;place-items:center;background:var(--green);color:#102317;width:32px;height:32px;border-radius:50%;margin:0 auto 10px}.step .emoji{font-size:2rem}.step p{font-size:.9rem;color:#e1f0e4;margin-bottom:0}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.part{background:white;border:1px solid var(--line);padding:17px;border-radius:14px}.part .emoji{font-size:1.8rem}.part h3{font-size:1rem;margin:5px 0}.part p{font-size:.9rem;color:var(--muted);margin:0}
+.simulator{background:linear-gradient(135deg,#09291d,#145238);color:white;border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.simulator h3{color:#a7ef77;margin-top:0}.simulator p{color:#e0eee4}.meter{height:15px;border-radius:20px;background:#ffffff33;overflow:hidden;margin:12px 0}.meter-fill{height:100%;width:55%;background:var(--green);transition:width .35s}.range{width:100%;accent-color:var(--green)}.lcd{background:#06150f;border:7px solid #263e32;border-radius:10px;padding:15px;color:#83f6a2;font-family:monospace;min-height:90px;box-shadow:inset 0 0 20px #000}.status{font-weight:800;margin-top:10px}.plant-stage{height:180px;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-bottom:5px solid #9c7045}
+.plant{font-size:6rem;transform-origin:bottom;animation:sway 3s ease-in-out infinite}.pot{position:absolute;bottom:0;width:100px;height:55px;background:#c87948;clip-path:polygon(8% 0,92% 0,78% 100%,22% 100%);z-index:2}.water-stream{position:absolute;bottom:50px;left:50%;height:0;width:8px;background:linear-gradient(#8de8ff,#159bd0);border-radius:10px;opacity:0;transform:translateX(-50%);z-index:3}.pump-on .water-stream{height:80px;opacity:1;animation:flow .55s linear infinite}.drop{position:absolute;color:#6bd9ff;font-size:1.3rem;opacity:0}.pump-on .drop{animation:drop 1s linear infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}@keyframes flow{0%{transform:translateX(-50%) scaleY(.6);transform-origin:top}100%{transform:translateX(-50%) scaleY(1);transform-origin:top}}@keyframes drop{0%{transform:translateY(-20px);opacity:0}30%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.note{background:#fff7df;border-left:4px solid #e5b43e;padding:13px 16px;border-radius:8px;color:#5d4a1d;font-size:.92rem}
+.benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.benefit{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.benefit strong{color:#286d28}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.member{text-align:center;background:white;border:1px solid var(--line);padding:20px;border-radius:14px}.avatar{margin:auto auto 8px;width:55px;height:55px;border-radius:50%;background:#e5f7d9;display:grid;place-items:center;font-size:1.6rem}
+footer{background:#071f16;color:#e9f5ec;text-align:center;padding:28px 18px}footer strong{color:var(--green)}
+.small{font-size:.86rem;color:var(--muted)}.dark-small{color:#c6d9cb}
+.preview-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 24px #153c2010}.preview-card img{display:block;width:100%;height:auto;border-radius:12px}.preview-caption{text-align:center;color:var(--muted);font-size:.92rem;margin:10px 4px 2px}
+@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}.hero{min-height:390px;background-position:58% center}.hero-inner{padding:50px 22px}.grid,.simulator{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.parts{grid-template-columns:repeat(2,1fr)}.team{grid-template-columns:1fr}.benefits{grid-template-columns:1fr}nav{gap:12px}nav a{font-size:.82rem}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.parts{grid-template-columns:1fr}.card{padding:18px}section{padding:42px 16px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand"><span>🌱</span> Smart Plant Watering System</div>
+<nav aria-label="Main navigation"><a href="#home">Home</a><a href="#design-preview">Project Photo</a><a href="#about">About</a><a href="#working">Working</a><a href="#components">Components</a><a href="#simulation">Live Demo</a><a href="#team">Team</a></nav></div></header>
+<main>
+<div class="hero" id="home"><div class="hero-inner"><div class="eyebrow">School Project · 2026–27</div><h1>Smart <em>Plant</em><br>Watering System</h1><p>Healthy plants, smarter care. An Arduino-based system that checks soil moisture and operates a water pump when the soil needs water.</p><a class="btn" href="#working">Explore the project ↓</a></div></div>
+<section id="design-preview"><div class="section-head"><h2>Our Project Design</h2><p>Complete visual overview of the Smart Plant Watering System.</p></div><div class="preview-card"><img src="assets/project-design-preview.webp" alt="Smart Plant Watering System project design showing the plant, moisture sensor, pump, components, advantages and team"><p class="preview-caption">Smart Plant Watering System · Healthy Plants, Smart Care!</p></div></section>
+<section id="about"><div class="grid"><article class="card"><div class="about-mark">🌿</div><span class="pill">About the project</span><h2>Water only when needed</h2><p>The Smart Plant Watering System is an automatic irrigation model. A capacitive soil moisture sensor measures the moisture level in the soil and sends its reading to an Arduino Uno R3. The Arduino decides whether watering is needed and controls a pump through a relay module.</p><p>The model is planned for a group of up to five similar plants. One sensor is placed in representative soil, so the plants should have similar soil and watering needs.</p></article>
+<article class="card"><div class="about-mark">🎯</div><span class="pill">Project objectives</span><h2>Our main goals</h2><ul><li>Reduce unnecessary watering.</li><li>Support regular plant care.</li><li>Demonstrate sensors and automation.</li><li>Display moisture and system status on an LCD.</li><li>Give an audible alert using a buzzer when programmed.</li></ul></article></div></section>
+<section id="working"><div class="section-head"><h2>How does it work?</h2><p>Four simple stages turn a soil reading into automatic watering.</p></div><div class="steps">
+<div class="step"><b>1</b><div class="emoji">🪴</div><h3>Sense</h3><p>The capacitive sensor measures soil moisture.</p></div>
+<div class="step"><b>2</b><div class="emoji">🧠</div><h3>Process</h3><p>Arduino reads the sensor and compares it with a set threshold.</p></div>
+<div class="step"><b>3</b><div class="emoji">💧</div><h3>Water</h3><p>If soil is dry, the relay switches the pump on.</p></div>
+<div class="step"><b>4</b><div class="emoji">🌱</div><h3>Display</h3><p>The LCD shows moisture and status; the buzzer can provide an alert.</p></div>
+</div></section>
+<section id="components"><div class="section-head"><h2>Components used</h2><p>The main electronic and mechanical parts of our prototype.</p></div><div class="parts">
+<div class="part"><div class="emoji">📟</div><h3>Arduino Uno R3</h3><p>The controller that reads inputs and controls the system.</p></div>
+<div class="part"><div class="emoji">🌡️</div><h3>Capacitive soil moisture sensor</h3><p>Measures moisture in the soil without exposed metal probes.</p></div>
+<div class="part"><div class="emoji">🖥️</div><h3>16×2 LCD with I2C</h3><p>Displays the moisture reading and watering status.</p></div>
+<div class="part"><div class="emoji">🔌</div><h3>5V relay module</h3><p>Acts as an electrically controlled switch for the pump circuit.</p></div>
+<div class="part"><div class="emoji">🚰</div><h3>5V water pump</h3><p>Moves water from the container to the plants.</p></div>
+<div class="part"><div class="emoji">🔔</div><h3>Buzzer</h3><p>Can sound an alert when the program triggers it.</p></div>
+</div></section>
+<section id="simulation"><div class="section-head"><h2>Interactive working demo</h2><p>Move the slider to simulate a soil moisture reading. The demo shows how the system responds.</p></div>
+<div class="simulator"><div><h3>Soil moisture simulator</h3><p>Simulated moisture level: <strong id="moistureValue">55%</strong></p><input class="range" id="moisture" type="range" min="0" max="100" value="55" aria-label="Simulated soil moisture"><div class="meter"><div class="meter-fill" id="meterFill"></div></div><p class="small dark-small">Demo threshold: 35%. Below this level, watering is requested.</p><div class="lcd" aria-live="polite"><div>SOIL MOISTURE: <span id="lcdValue">55%</span></div><div id="lcdStatus">STATUS: SOIL OK</div></div><div class="status" id="status">🟢 Pump OFF — no watering needed</div></div>
+<div><div class="plant-stage" id="plantStage"><div class="plant">🌿</div><div class="water-stream"></div><span class="drop" style="left:40%">●</span><span class="drop" style="left:60%;animation-delay:.4s">●</span><div class="pot"></div></div><p id="demoCaption" style="text-align:center;color:#e5f3e8">The plant is receiving enough moisture.</p><button class="btn" id="testButton" type="button">Run demo check</button></div>
+</div><p class="note" style="margin-top:18px"><strong>Note:</strong> This is a browser demonstration, not a live connection to your Arduino. The actual pump should use a suitable separate power supply through a correctly rated relay. Do not power the pump directly from an Arduino I/O pin.</p></section>
+<section id="advantages"><div class="section-head"><h2>Advantages and applications</h2><p>A simple prototype that demonstrates useful ideas in smart irrigation.</p></div><div class="benefits">
+<div class="benefit">💧 <strong>Water conservation</strong><br><span class="small">Helps avoid watering when soil is already moist.</span></div>
+<div class="benefit">⏱️ <strong>Less manual effort</strong><br><span class="small">Automates the basic watering decision.</span></div>
+<div class="benefit">🌿 <strong>Plant care support</strong><br><span class="small">Provides a consistent moisture-based process.</span></div>
+<div class="benefit">🏡 <strong>Useful applications</strong><br><span class="small">Suitable as a learning model for home gardens, pots and school demonstrations.</span></div>
+</div></section>
+<section id="team"><div class="section-head"><h2>Our project team</h2><p>Designed and presented as a school project.</p></div><div class="team">
+<div class="member"><div class="avatar">👨‍🎓</div><strong>Rishabh Kumar</strong><div class="small">Team Member</div></div>
+<div class="member"><div class="avatar">👨‍🎓</div><strong>Tejas Kalra</strong><div class="small">Team Member</div></div>
+<div class="member"><div class="avatar">👨‍🎓</div><strong>Vansh Kumar</strong><div class="small">Team Member</div></div>
+<div class="member"><div class="avatar">👨‍🎓</div><strong>Lakshay Sankhla</strong><div class="small">Team Member</div></div>
+<div class="member"><div class="avatar">👨‍🎓</div><strong>Vicky Kumar</strong><div class="small">Team Member</div></div>
+</div></section>
+<section id="conclusion"><div class="card" style="text-align:center"><div style="font-size:2.3rem">🌍</div><h2>Conclusion</h2><p>The Smart Plant Watering System demonstrates how sensors, a microcontroller and a pump can work together to make plant watering more efficient. It is an educational prototype that introduces automation, electronics and responsible water use.</p><span class="pill">Smart care · Save water · Grow greener</span></div></section>
+</main>
+<footer><strong>Smart Plant Watering System</strong><br>School Project · Session 2026–27<br><span class="dark-small">A small step towards smarter and more responsible plant care.</span></footer>
+<script>
+const slider=document.getElementById('moisture');
+const value=document.getElementById('moistureValue');
+const lcdValue=document.getElementById('lcdValue');
+const lcdStatus=document.getElementById('lcdStatus');
+const status=document.getElementById('status');
+const meter=document.getElementById('meterFill');
+const stage=document.getElementById('plantStage');
+const caption=document.getElementById('demoCaption');
+function updateDemo(){
+  const n=Number(slider.value), dry=n<35;
+  value.textContent=n+'%'; lcdValue.textContent=n+'%'; meter.style.width=n+'%';
+  lcdStatus.textContent=dry?'STATUS: WATERING':'STATUS: SOIL OK';
+  status.textContent=dry?'💧 Pump ON — watering requested':'🟢 Pump OFF — no watering needed';
+  caption.textContent=dry?'The simulated soil is dry. Water is flowing to the plant.':'The plant is receiving enough moisture.';
+  stage.classList.toggle('pump-on',dry);
+}
+slider.addEventListener('input',updateDemo);
+document.getElementById('testButton').addEventListener('click',updateDemo);
+updateDemo();
+</script>
+</body></html>
